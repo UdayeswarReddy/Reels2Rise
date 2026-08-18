@@ -1,0 +1,437 @@
+export const REELS_DATA = [
+  // --- 8 ANONYMIZED / FICTIONAL SEED REELS (The Sample Inputs) ---
+  {
+    id: "reel-01",
+    type: "casual",
+    title: "When you fix a Java NullPointerException in production at 5 PM on Friday",
+    creator: "@coder_memes_daily",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=JavaMeme",
+    duration: 25,
+    views: "2.1M",
+    likes: "380K",
+    category: "Programming Memes",
+    visualStyle: "pixel_circuit",
+    caption: "The stack trace was 400 lines long! 😂☕ #java #programming #memes #codinglife #developer",
+    transcript: "Me looking at Optional.ofNullable() vs classic if-null check while the prod server CPU spikes to 99%.",
+    tags: ["java", "meme", "coding", "humor", "developer"],
+    cognitiveProfile: {
+      primaryDomain: "Software Engineering & Java Fundamentals",
+      underlyingConcepts: ["Null Safety & Optional Monads", "JVM Heap Memory References", "Defensive Programming", "Production Error Handling"],
+      apparentInterest: "Software development lifestyle & Java debugging curiosity",
+      latentInterests: ["Java", "DSA", "HLD"]
+    }
+  },
+  {
+    id: "reel-02",
+    type: "casual",
+    title: "Day in the Life of a Backend Software Engineer in Seattle",
+    creator: "@tech_lifestyle_diaries",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=SweLife",
+    duration: 35,
+    views: "3.4M",
+    likes: "520K",
+    category: "Career & Tech Lifestyle",
+    visualStyle: "market_matrix",
+    caption: "Standup at 10 AM, reviewing PRs, writing microservices, and endless free iced matcha 🍵💻 #swe #faang #career #techlife",
+    transcript: "Morning sync with my team, optimizing our distributed API endpoints for 20M active users, and code review before deployment.",
+    tags: ["lifestyle", "software_engineer", "career", "faang", "tech"],
+    cognitiveProfile: {
+      primaryDomain: "Software Engineering & System Architecture",
+      underlyingConcepts: ["Microservice Architecture", "API Design", "Distributed Systems", "Engineering Best Practices"],
+      apparentInterest: "Software engineering career aspiration & scalable system curiosity",
+      latentInterests: ["HLD", "Career", "Cloud"]
+    }
+  },
+  {
+    id: "reel-03",
+    type: "casual",
+    title: "Why Inverting a Binary Tree in Technical Interviews is so Stressful",
+    creator: "@dsa_interview_jokes",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=DsaJoke",
+    duration: 30,
+    views: "1.8M",
+    likes: "290K",
+    category: "Coding Interview Jokes",
+    visualStyle: "alu_breadboard",
+    caption: "Interviewer: Can you invert a binary tree? Me sweating over recursion stacks 😭🌳 #leetcode #dsa #interview #computerscience",
+    transcript: "Wait, is it left child swap first or recursive call? If root is null return null, then swap root.left and root.right in O(N) time.",
+    tags: ["dsa", "leetcode", "interview", "algorithms", "coding"],
+    cognitiveProfile: {
+      primaryDomain: "Data Structures & Algorithms (DSA)",
+      underlyingConcepts: ["Tree Traversals (DFS/BFS)", "Recursive Call Stacks", "Time Complexity Analysis O(N)", "Pointer Swapping"],
+      apparentInterest: "Algorithm problem-solving & interview preparation mindset",
+      latentInterests: ["DSA", "Career", "Java"]
+    }
+  },
+  {
+    id: "reel-04",
+    type: "casual",
+    title: "M3 Max MacBook Pro vs ThinkPad Linux: The Ultimate CompSci Laptop Battle",
+    creator: "@gadget_benchmarks",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=LaptopReview",
+    duration: 40,
+    views: "2.8M",
+    likes: "410K",
+    category: "Gadgets & Hardware",
+    visualStyle: "drone_fpv",
+    caption: "Which machine compiles 100,000 lines of Rust and C++ faster? 💻⚡ #tech #gadgets #laptop #hardware #computerscience",
+    transcript: "Apple Silicon unified memory bandwidth vs Linux kernel multi-core thread scaling. Look at thermal throttling during heavy local LLM compilation.",
+    tags: ["laptop", "hardware", "macbook", "linux", "gadgets"],
+    cognitiveProfile: {
+      primaryDomain: "Computer Systems & Hardware Architecture",
+      underlyingConcepts: ["Memory Bandwidth & Cache Hierarchy", "Multi-Thread Compilation", "ARM vs x86-64 Instruction Sets", "Thermal Throttling"],
+      apparentInterest: "Computing hardware performance, OS efficiency & development tooling",
+      latentInterests: ["Hardware", "Cloud", "Cybersecurity"]
+    }
+  },
+  {
+    id: "reel-05",
+    type: "casual",
+    title: "How GTA 6 Simulates 60,000 NPC AI Behaviors Simultaneously",
+    creator: "@game_tech_breakdown",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=GtaAi",
+    duration: 38,
+    views: "4.2M",
+    likes: "680K",
+    category: "Gaming & AI Simulation",
+    visualStyle: "fluid_neon",
+    caption: "Behavior Trees & Spatial Grid Partitioning running at 60 FPS! 🎮🧠 #gta6 #gamedev #ai #gaming #tech",
+    transcript: "Instead of running individual AI threads, NPCs query spatial hash grids to execute lightweight behavior trees in parallel across GPU compute units.",
+    tags: ["gaming", "ai", "gamedev", "simulation", "graphics"],
+    cognitiveProfile: {
+      primaryDomain: "AI Simulation & Game Engine Architecture",
+      underlyingConcepts: ["Behavior Trees", "Spatial Hash Partitioning", "GPU Compute Optimization", "Entity Component Systems (ECS)"],
+      apparentInterest: "Algorithmic AI modeling & real-time simulation math",
+      latentInterests: ["AI", "DSA", "HLD"]
+    }
+  },
+  {
+    id: "reel-06",
+    type: "casual",
+    title: "Is AGI Closer Than We Think? Analyzing DeepSeek & Gemini Reasoning",
+    creator: "@ai_frontier_news",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=AiNews",
+    duration: 44,
+    views: "3.1M",
+    likes: "490K",
+    category: "AI & Tech News",
+    visualStyle: "diffusion_latents",
+    caption: "Reinforcement learning with Chain-of-Thought search trees vs standard pre-training! 🤖✨ #ai #tech #deepseek #future #machinelearning",
+    transcript: "The breakthrough isn't just parameter scale; it's Monte Carlo Tree Search during inference that allows LLMs to verify self-generated logic step-by-step.",
+    tags: ["ai", "technews", "deepseek", "llm", "reasoning"],
+    cognitiveProfile: {
+      primaryDomain: "Artificial Intelligence & LLM Architectures",
+      underlyingConcepts: ["Reinforcement Learning (RL)", "Monte Carlo Tree Search (MCTS)", "Inference-Time Compute Scaling", "Chain-of-Thought Reasoning"],
+      apparentInterest: "AI research breakthroughs & algorithmic reasoning mechanics",
+      latentInterests: ["AI", "DSA", "HLD"]
+    }
+  },
+  {
+    id: "reel-07",
+    type: "casual",
+    title: "Satisfying 3D Raymarched Fluid Waves in WebGL",
+    creator: "@creative_coders",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Fluid3d",
+    duration: 28,
+    views: "1.5M",
+    likes: "260K",
+    category: "Entertainment & Creative Code",
+    visualStyle: "shader_waves",
+    caption: "Watch this procedural ocean ripple at 144 FPS in pure browser code! 🌊💻 #satisfying #webgl #shaders #creativecoding",
+    transcript: "Signed Distance Fields and volumetric raymarching calculated in real-time fragment shaders on your phone GPU.",
+    tags: ["satisfying", "webgl", "shaders", "creative", "math"],
+    cognitiveProfile: {
+      primaryDomain: "Computer Graphics & Shaders",
+      underlyingConcepts: ["Signed Distance Functions (SDF)", "Raymarching Algorithms", "GPU Fragment Pipelines", "Trigonometric Waves"],
+      apparentInterest: "Visual simulation aesthetics & GPU mathematical rendering",
+      latentInterests: ["Other", "DSA", "Hardware"]
+    }
+  },
+  {
+    id: "reel-08",
+    type: "casual",
+    title: "Inside a $5 Raspberry Pi RP2040 Microcontroller Teardown",
+    creator: "@hardware_tinkerer",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Rp2040",
+    duration: 32,
+    views: "1.1M",
+    likes: "185K",
+    category: "Gadgets & Hardware",
+    visualStyle: "alu_breadboard",
+    caption: "Dual ARM Cortex-M0+ cores and programmable I/O (PIO) state machines on silicon! 🔬⚡ #hardware #electronics #raspberrypi #embedded",
+    transcript: "The PIO state machines can toggle GPIO pins at 133 MHz independently of the CPU, generating DVI video signals directly in hardware.",
+    tags: ["hardware", "raspberrypi", "embedded", "electronics", "chips"],
+    cognitiveProfile: {
+      primaryDomain: "Embedded Systems & Silicon Architecture",
+      underlyingConcepts: ["Programmable I/O (PIO) State Machines", "ARM Cortex Microcontrollers", "Direct Memory Access (DMA)", "Register-Level GPIO"],
+      apparentInterest: "Low-level hardware tinkering & microcontroller mechanics",
+      latentInterests: ["Hardware", "Cybersecurity", "Cloud"]
+    }
+  },
+
+  // --- TARGET HIGH-ENGAGEMENT TECH RECOMMENDATIONS (Categorized per specification) ---
+  {
+    id: "tech-01",
+    type: "tech_recommendation",
+    title: "How the JVM Garbage Collector (ZGC / G1) Works Under High Load",
+    creator: "@jvm_internals",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=JvmPro",
+    duration: 48,
+    views: "480K",
+    likes: "85K",
+    category: "Java",
+    visualStyle: "pixel_circuit",
+    caption: "Generational memory regions, colored pointers, and sub-millisecond pause times ☕⚡ #java #jvm #backend #systemperformance",
+    transcript: "ZGC uses colored pointers and load barriers to perform concurrent object relocation without stopping application threads for more than 1ms.",
+    tags: ["java", "jvm", "garbage_collection", "backend", "performance"],
+    requiredOutput: {
+      currentReelRef: "Reel #01 (Java Meme) + Reel #02 (SWE Lifestyle)",
+      interestDetected: "Java Runtime Architecture & Memory Management",
+      whyEvidence: "Student engaged with Java NPE debugging meme and backend engineer lifestyle without falling for superficial meme loops.",
+      recommendedTechReel: "How the JVM Garbage Collector (ZGC / G1) Works Under High Load",
+      category: "Java",
+      whyRecommendation: "Bridges basic Java syntax/meme familiarity into deep enterprise JVM memory optimization, avoiding generic repetition.",
+      difficulty: "Intermediate",
+      confidence: "High"
+    },
+    matchingInterests: ["Java", "HLD", "DSA"],
+    miniChallenge: {
+      title: "JVM Heap Memory Allocation Simulator",
+      prompt: "Adjust Eden Space and Survivor Space thresholds to observe Garbage Collection trigger points:",
+      type: "jvm_sandbox",
+      defaultCode: "if (eden_space_mb > max_eden_threshold) {\n  trigger_minor_gc(young_generation);\n}",
+      hint: "Efficient generational promotion prevents costly Full GC pauses!"
+    }
+  },
+  {
+    id: "tech-02",
+    type: "tech_recommendation",
+    title: "Mastering the Two-Pointer & Sliding Window Technique in DSA",
+    creator: "@algorithmic_mastery",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=DsaMaster",
+    duration: 52,
+    views: "890K",
+    likes: "155K",
+    category: "DSA",
+    visualStyle: "alu_breadboard",
+    caption: "How to turn O(N^2) nested loops into O(N) linear time algorithms with pointers 📐⚡ #dsa #algorithms #leetcode #codinginterview",
+    transcript: "Instead of checking all pairs with two for-loops, maintain left and right pointers that contract based on condition sum, reducing operations from 1,000,000 to 1,000.",
+    tags: ["dsa", "algorithms", "leetcode", "arrays", "coding"],
+    requiredOutput: {
+      currentReelRef: "Reel #03 (Interview Inverting Binary Tree Joke)",
+      interestDetected: "Data Structures & Time Complexity Optimization",
+      whyEvidence: "High dwell and loop count on interview coding challenges shows motivation for practical algorithm mastery.",
+      recommendedTechReel: "Mastering the Two-Pointer & Sliding Window Technique in DSA",
+      category: "DSA",
+      whyRecommendation: "Directly empowers the student with core algorithmic intuition to solve real coding interview problems efficiently.",
+      difficulty: "Beginner to Intermediate",
+      confidence: "High"
+    },
+    matchingInterests: ["DSA", "Java", "Career"],
+    miniChallenge: {
+      title: "Interactive Two-Pointer Window Slider",
+      prompt: "Slide pointers to find the target subarray sum in O(N) time:",
+      type: "dsa_sandbox",
+      defaultCode: "while (right < n) {\n  current_sum += arr[right];\n  while (current_sum > target) { current_sum -= arr[left++]; }\n  right++;\n}",
+      hint: "Pointers only move forward once, guaranteeing O(N) linear scan!"
+    }
+  },
+  {
+    id: "tech-03",
+    type: "tech_recommendation",
+    title: "High-Level System Design: Designing a Distributed URL Shortener (TinyURL)",
+    creator: "@system_design_lead",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=HldPro",
+    duration: 58,
+    views: "940K",
+    likes: "170K",
+    category: "HLD",
+    visualStyle: "market_matrix",
+    caption: "Base62 encoding, Redis caching, database sharding & 100K QPS capacity planning 🏗️🌐 #systemdesign #hld #softwareengineering #backend",
+    transcript: "We generate 7-character Base62 keys from auto-increment IDs, cache popular URLs in Redis with LRU eviction, and shard PostgreSQL tables via consistent hashing.",
+    tags: ["hld", "system_design", "distributed_systems", "architecture", "backend"],
+    requiredOutput: {
+      currentReelRef: "Reel #02 (SWE Lifestyle) + Reel #04 (Laptop Benchmark)",
+      interestDetected: "High-Level Architecture & Scalable Backend Systems",
+      whyEvidence: "Repeated viewing of backend engineer day-in-the-life and laptop compute performance indicates ambition for systems-level engineering.",
+      recommendedTechReel: "High-Level System Design: Designing a Distributed URL Shortener (TinyURL)",
+      category: "HLD",
+      whyRecommendation: "Transfers broad software curiosity into concrete, interview-grade High-Level System Design concepts.",
+      difficulty: "Intermediate",
+      confidence: "High"
+    },
+    matchingInterests: ["HLD", "Cloud", "Java"],
+    miniChallenge: {
+      title: "Base62 Key Space Capacity Calculator",
+      prompt: "Calculate how many unique URLs a 7-character Base62 (62^7) string can store:",
+      type: "hld_sandbox",
+      defaultCode: "total_unique_urls = Math.pow(62, 7); // ~3.5 Trillion URLs",
+      hint: "62^7 provides over 3,500,000,000,000 unique URLs!"
+    }
+  },
+  {
+    id: "tech-04",
+    type: "tech_recommendation",
+    title: "Understanding Transformer Attention & Building a Mini-LLM in PyTorch",
+    creator: "@ai_research_lab",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=AiResearch",
+    duration: 55,
+    views: "1.2M",
+    likes: "210K",
+    category: "AI",
+    visualStyle: "diffusion_latents",
+    caption: "Self-attention matrices, positional encodings & training a tiny GPT model from scratch 🧠🤖 #ai #pytorch #transformers #machinelearning",
+    transcript: "We code MultiHeadAttention and FeedForward layers in 60 lines of PyTorch, then train it on Shakespeare text to observe language generation emergence.",
+    tags: ["ai", "pytorch", "transformers", "llm", "deep_learning"],
+    requiredOutput: {
+      currentReelRef: "Reel #06 (DeepSeek / Gemini Reasoning News) + Reel #05 (NPC AI)",
+      interestDetected: "Neural Network Architecture & Generative AI Foundations",
+      whyEvidence: "Engagement with AI reasoning models and game NPC behavior trees demonstrates deep curiosity for machine learning mechanics.",
+      recommendedTechReel: "Understanding Transformer Attention & Building a Mini-LLM in PyTorch",
+      category: "AI",
+      whyRecommendation: "Replaces shallow '10 AI hype tools' clickbait with real, hands-on PyTorch transformer implementation and mathematical understanding.",
+      difficulty: "Advanced",
+      confidence: "High"
+    },
+    matchingInterests: ["AI", "DSA", "Other"],
+    miniChallenge: {
+      title: "Attention Query-Key Matrix Dimension Matcher",
+      prompt: "Verify that matrix multiplication Q (B, S, d_k) x K^T (B, d_k, S) yields (B, S, S):",
+      type: "ai_sandbox",
+      defaultCode: "attention_scores = torch.matmul(Q, K.transpose(-2, -1)) / math.sqrt(d_k);",
+      hint: "The output matrix (S, S) represents token-to-token attention weights!"
+    }
+  },
+  {
+    id: "tech-05",
+    type: "tech_recommendation",
+    title: "Linux Memory Safety: Why the Industry is Migrating to Rust for Systems",
+    creator: "@cyber_systems",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=CyberRust",
+    duration: 50,
+    views: "610K",
+    likes: "110K",
+    category: "Cybersecurity",
+    visualStyle: "pixel_circuit",
+    caption: "How borrow checkers prevent buffer overflows, use-after-free & 70% of memory CVEs 🦀🛡️ #cybersecurity #rust #linux #systems",
+    transcript: "C pointers allow dangling memory references. Rust guarantees compile-time thread safety and memory validity without a garbage collector.",
+    tags: ["cybersecurity", "rust", "linux", "memory_safety", "systems"],
+    requiredOutput: {
+      currentReelRef: "Reel #01 (Java Bug) + Reel #04 (Laptop ThinkPad vs Mac)",
+      interestDetected: "Systems Security & Low-Level Memory Protection",
+      whyEvidence: "Student appreciates code bugs and OS compiler speed. Inferred interest in robust, secure systems programming.",
+      recommendedTechReel: "Linux Memory Safety: Why the Industry is Migrating to Rust for Systems",
+      category: "Cybersecurity",
+      whyRecommendation: "Connects bug prevention to modern cybersecurity engineering and memory-safe language architecture.",
+      difficulty: "Intermediate",
+      confidence: "High"
+    },
+    matchingInterests: ["Cybersecurity", "Hardware", "Cloud"],
+    miniChallenge: {
+      title: "Rust Borrow Checker Ownership Tester",
+      prompt: "Verify ownership transfer and mutable borrow rules:",
+      type: "code_snippet",
+      defaultCode: "let data = vec![1, 2, 3];\nprocess(data); // data is moved, preventing use-after-free",
+      hint: "Ownership guarantees that memory is safely freed exactly once!"
+    }
+  },
+  {
+    id: "tech-06",
+    type: "tech_recommendation",
+    title: "Docker Multi-Stage Builds & Kubernetes Pod Scaling for Software Engineers",
+    creator: "@cloud_engineer_pro",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=CloudK8s",
+    duration: 54,
+    views: "720K",
+    likes: "130K",
+    category: "Cloud",
+    visualStyle: "drone_fpv",
+    caption: "From local code to scalable production containers deployed across clusters 🐳☸️ #cloud #docker #kubernetes #devops",
+    transcript: "We package our backend service into a 35MB distroless container and write an HPA manifest that automatically scales pods under CPU spikes.",
+    tags: ["cloud", "docker", "kubernetes", "devops", "software_engineering"],
+    requiredOutput: {
+      currentReelRef: "Reel #02 (SWE Lifestyle) + Reel #04 (Hardware/CompSci Laptop)",
+      interestDetected: "Cloud Deployment & Container Orchestration",
+      whyEvidence: "Interest in software engineering workflows and developer environments points to production deployment skills.",
+      recommendedTechReel: "Docker Multi-Stage Builds & Kubernetes Pod Scaling for Software Engineers",
+      category: "Cloud",
+      whyRecommendation: "Bridges casual interest in tech careers into essential DevOps & Cloud engineering competencies required in modern IT jobs.",
+      difficulty: "Intermediate",
+      confidence: "High"
+    },
+    matchingInterests: ["Cloud", "HLD", "Career"],
+    miniChallenge: {
+      title: "Container Image Size Reducer",
+      prompt: "Exclude build dependencies in production stage to reduce size from 1.2GB to 35MB:",
+      type: "k8s_sandbox",
+      defaultCode: "FROM alpine:3.19\nCOPY --from=builder /app/binary /binary\nCMD [\"/binary\"]",
+      hint: "Multi-stage builds eliminate heavy compilers from final production artifacts!"
+    }
+  },
+  {
+    id: "tech-07",
+    type: "tech_recommendation",
+    title: "How CPU Registers, Caches & Assembly Compute Code in Silicon",
+    creator: "@silicon_hardware_guru",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=SiliconCpu",
+    duration: 56,
+    views: "810K",
+    likes: "140K",
+    category: "Hardware",
+    visualStyle: "alu_breadboard",
+    caption: "L1/L2/L3 CPU cache lines, pipeline branch prediction & ALU transistors explained 🔬⚡ #hardware #cpu #computerscience #assembly",
+    transcript: "When your code has good spatial and temporal locality, L1 cache hit rate reaches 98%, fetching data in 1 nanosecond instead of 100ns RAM penalty.",
+    tags: ["hardware", "cpu", "assembly", "computerscience", "architecture"],
+    requiredOutput: {
+      currentReelRef: "Reel #08 (RP2040 Microcontroller) + Reel #04 (MacBook vs ThinkPad)",
+      interestDetected: "Hardware Architecture & Low-Level CPU Performance",
+      whyEvidence: "High dwell on microcontroller teardowns and laptop CPU benchmarking reveals mechanical hardware curiosity.",
+      recommendedTechReel: "How CPU Registers, Caches & Assembly Compute Code in Silicon",
+      category: "Hardware",
+      whyRecommendation: "Deepens hardware curiosity into foundational computer engineering principles and cache-aware programming.",
+      difficulty: "Advanced",
+      confidence: "High"
+    },
+    matchingInterests: ["Hardware", "Cybersecurity", "DSA"],
+    miniChallenge: {
+      title: "CPU Cache Line Spatial Locality Test",
+      prompt: "Compare row-major vs column-major array traversal cache misses:",
+      type: "hardware_sandbox",
+      defaultCode: "// Row-major: L1 Cache Hit Rate = 98%\nfor (int i=0; i<N; i++) for (int j=0; j<N; j++) sum += arr[i][j];",
+      hint: "Row-major order accesses contiguous memory blocks, maximizing cache hits!"
+    }
+  },
+  {
+    id: "tech-08",
+    type: "tech_recommendation",
+    title: "How to Build a Standout Software Engineering Portfolio Project",
+    creator: "@career_code_mentor",
+    creatorAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=CareerMentor",
+    duration: 46,
+    views: "1.1M",
+    likes: "190K",
+    category: "Career",
+    visualStyle: "market_matrix",
+    caption: "Stop building generic To-Do lists! How to architect resume projects that actually impress recruiters 💼🚀 #career #softwareengineer #portfolio #techjobs",
+    transcript: "Build full-stack applications with real distributed systems problems: add Redis rate-limiting, write automated CI/CD GitHub Actions, and benchmark database latencies.",
+    tags: ["career", "portfolio", "software_engineering", "resume", "jobs"],
+    requiredOutput: {
+      currentReelRef: "Reel #02 (SWE Lifestyle) + Reel #01 (Java Meme) + Reel #03 (DSA Joke)",
+      interestDetected: "Software Engineering Career Roadmap & Real-World Skills",
+      whyEvidence: "Broad consumption across SWE memes, lifestyle, and DSA interview anxiety shows desire for actionable career guidance.",
+      recommendedTechReel: "How to Build a Standout Software Engineering Portfolio Project",
+      category: "Career",
+      whyRecommendation: "Provides practical, high-value career direction without falling into generic clickbait or spammy hype.",
+      difficulty: "Beginner Friendly",
+      confidence: "High"
+    },
+    matchingInterests: ["Career", "HLD", "Cloud", "Java"],
+    miniChallenge: {
+      title: "Portfolio Project Architecture Checklist",
+      prompt: "Verify enterprise features in your project to stand out in interviews:",
+      type: "career_sandbox",
+      defaultCode: "const project = {\n  coreFeatures: 'Full-Stack REST + WebSockets',\n  resilience: 'Redis Rate-Limiting + K8s Health Checks',\n  cicd: 'Automated GitHub Actions Tests'\n};",
+      hint: "Production resilience features are what catch senior engineers' attention!"
+    }
+  }
+];
